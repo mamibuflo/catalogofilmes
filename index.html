@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Noel Cinema — Christmas Movie Club</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a href="#" class="logo">
+      <span class="logo-icon">✳</span>
+      NOEL CINEMA
+    </a>
+
+    <span class="topbar-note">
+      CHRISTMAS MOVIE CLUB
+    </span>
+
+    <a href="#catalogo" class="topbar-link">
+      EXPLORE ↗
+    </a>
+  </header>
+
+  <main>
+
+    <section class="hero">
+
+      <div class="hero-content">
+
+        <div class="hero-label">
+          <span class="status-dot"></span>
+          YOUR HOLIDAY FILM CLUB
+        </div>
+
+        <h1>
+          A Christmas<br>
+          <em>Movie Affair.</em>
+        </h1>
+
+        <p class="hero-description">
+          Filmes antigos, luzes de Natal e aquela
+          sensação de estar em casa. Uma coleção
+          especial para as noites de dezembro.
+        </p>
+
+        <a href="#catalogo" class="hero-button">
+          EXPLORE THE COLLECTION <span>↓</span>
+        </a>
+
+        <div class="hero-bottom">
+          <span>EST. 1994</span>
+          <span>35MM · HOLIDAY · CLASSICS</span>
+        </div>
+
+      </div>
+
+      <div class="hero-image">
+        <img
+          src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=1200&q=85"
+          alt="Árvore de Natal decorada"
+        >
+
+        <div class="image-stamp">
+          <span>NOEL</span>
+          <span>35MM</span>
+        </div>
+
+        <span class="image-caption">
+          DECEMBER, FOREVER.
+        </span>
+      </div>
+
+      <div class="hero-side-note">
+        A LITTLE HOLIDAY MAGIC NEVER HURTS
+      </div>
+
+    </section>
+
+    <section class="catalog" id="catalogo">
+
+      <div class="section-heading">
+
+        <div>
+          <span class="eyebrow">THE FILM ARCHIVE — 001</span>
+          <h2>Christmas <em>classics.</em></h2>
+        </div>
+
+        <p class="section-description">
+          Uma seleção de filmes para assistir
+          com chocolate quente e luzes apagadas.
+        </p>
+
+      </div>
+
+      <div class="catalog-controls">
+
+        <div class="filters" id="filters">
+          <button class="filter active" data-category="all">
+            ALL FILMS
+          </button>
+
+          <button class="filter" data-category="classic">
+            CLASSICS
+          </button>
+
+          <button class="filter" data-category="comedy">
+            COMEDY
+          </button>
+
+          <button class="filter" data-category="animation">
+            ANIMATION
+          </button>
+        </div>
+
+        <label class="search-box">
+          <span>⌕</span>
+
+          <input
+            type="search"
+            id="search"
+            placeholder="Search films..."
+            aria-label="Pesquisar filmes"
+          >
+        </label>
+
+      </div>
+
+      <div class="catalog-info">
+        <span id="film-count">08 FILMS</span>
+        <span>CURATED WITH LOVE ✳</span>
+      </div>
+
+      <div class="movie-grid" id="movie-grid"></div>
+
+      <p class="empty-message" id="empty-message" hidden>
+        Nenhum filme encontrado. Tente outra busca.
+      </p>
+
+    </section>
+
+    <section class="quote-section">
+
+      <span class="eyebrow">A LITTLE REMINDER</span>
+
+      <p>
+        “The best way to spread Christmas cheer
+        is singing loud for all to hear.”
+      </p>
+
+      <span class="quote-credit">
+        — ELF, 2003
+      </span>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+
+    <a href="#" class="logo">
+      <span class="logo-icon">✳</span>
+      NOEL CINEMA
+    </a>
+
+    <span>MADE FOR DECEMBER NIGHTS.</span>
+
+    <span>© 2026 — ALL RIGHTS RESERVED</span>
+
+  </footer>
+
+</body>
+</html>

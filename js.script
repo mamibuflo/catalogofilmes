@@ -1,0 +1,182 @@
+const movies = [
+  {
+    title: "Esqueceram de Mim",
+    original: "Home Alone",
+    year: 1990,
+    category: "comedy",
+    genre: "COMEDY",
+    description: "Um menino esquecido em casa transforma o Natal em uma aventura inesquecível.",
+    image: "https://image.tmdb.org/t/p/w500/9wSbe4CwObACCQvaUVhWQyLR5Vz.jpg"
+  },
+  {
+    title: "A Felicidade Não Se Compra",
+    original: "It's a Wonderful Life",
+    year: 1946,
+    category: "classic",
+    genre: "CLASSIC",
+    description: "Uma história sobre esperança, amizade e o verdadeiro significado da vida.",
+    image: "https://image.tmdb.org/t/p/w500/bSqt9rhDZx1Q7UZ86dBPKdNumpa.jpg"
+  },
+  {
+    title: "Milagre na Rua 34",
+    original: "Miracle on 34th Street",
+    year: 1947,
+    category: "classic",
+    genre: "CLASSIC",
+    description: "Um homem que diz ser Papai Noel muda a vida de uma menina e de sua família.",
+    image: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=600&q=85"
+  },
+  {
+    title: "Um Herói de Brinquedo",
+    original: "Jingle All the Way",
+    year: 1996,
+    category: "comedy",
+    genre: "COMEDY",
+    description: "Um pai enfrenta uma verdadeira missão para encontrar o presente perfeito.",
+    image: "https://images.unsplash.com/photo-1513883049090-d0b7439799bf?auto=format&fit=crop&w=600&q=85"
+  },
+  {
+    title: "O Estranho Mundo de Jack",
+    original: "The Nightmare Before Christmas",
+    year: 1993,
+    category: "animation",
+    genre: "ANIMATION",
+    description: "Jack Skellington descobre o Natal e decide transformar a data à sua maneira.",
+    image: "https://images.unsplash.com/photo-1514533212735-5df27d970db0?auto=format&fit=crop&w=600&q=85"
+  },
+  {
+    title: "O Grinch",
+    original: "How the Grinch Stole Christmas",
+    year: 2000,
+    category: "comedy",
+    genre: "COMEDY",
+    description: "Um rabugento verde tenta acabar com o Natal de uma pequena cidade.",
+    image: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=600&q=85"
+  },
+  {
+    title: "O Expresso Polar",
+    original: "The Polar Express",
+    year: 2004,
+    category: "animation",
+    genre: "ANIMATION",
+    description: "Uma viagem de trem leva um menino ao Polo Norte na véspera de Natal.",
+    image: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=600&q=85"
+  },
+  {
+    title: "O Conto de Natal dos Muppets",
+    original: "The Muppet Christmas Carol",
+    year: 1992,
+    category: "classic",
+    genre: "CLASSIC",
+    description: "Os Muppets dão vida à clássica história de Ebenezer Scrooge.",
+    image: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=600&q=85"
+  }
+];
+
+const grid = document.getElementById("movie-grid");
+const search = document.getElementById("search");
+const filters = document.getElementById("filters");
+const count = document.getElementById("film-count");
+const emptyMessage = document.getElementById("empty-message");
+
+let activeCategory = "all";
+
+function createMovieCard(movie, index) {
+  return `
+    <article class="movie-card">
+
+      <div class="poster">
+
+        <img
+          src="${movie.image}"
+          alt="Imagem de ${movie.title}"
+          loading="lazy"
+          onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=600&q=85';"
+        >
+
+        <span class="poster-label">
+          ${movie.genre}
+        </span>
+
+        <span class="poster-number">
+          NO. ${String(index + 1).padStart(2, "0")}
+        </span>
+
+      </div>
+
+      <div class="movie-meta">
+        <span>${movie.original}</span>
+        <span>${movie.year}</span>
+      </div>
+
+      <h3 class="movie-title">
+        ${movie.title}
+      </h3>
+
+      <p class="movie-description">
+        ${movie.description}
+      </p>
+
+      <div class="movie-bottom">
+        <span class="movie-category">
+          ${movie.genre}
+        </span>
+
+        <span class="movie-action">↗</span>
+      </div>
+
+    </article>
+  `;
+}
+
+function renderMovies() {
+  const searchTerm = search.value
+    .toLowerCase()
+    .trim();
+
+  const filteredMovies = movies.filter(movie => {
+    const matchesCategory =
+      activeCategory === "all" ||
+      movie.category === activeCategory;
+
+    const matchesSearch =
+      movie.title.toLowerCase().includes(searchTerm) ||
+      movie.original.toLowerCase().includes(searchTerm) ||
+      String(movie.year).includes(searchTerm);
+
+    return matchesCategory && matchesSearch;
+  });
+
+  grid.innerHTML = filteredMovies
+    .map((movie) => {
+      const index = movies.indexOf(movie);
+      return createMovieCard(movie, index);
+    })
+    .join("");
+
+  count.textContent =
+    `${String(filteredMovies.length).padStart(2, "0")} FILMS`;
+
+  emptyMessage.hidden = filteredMovies.length !== 0;
+}
+
+filters.addEventListener("click", event => {
+  const button = event.target.closest(".filter");
+
+  if (!button) return;
+
+  activeCategory = button.dataset.category;
+
+  document.querySelectorAll(".filter").forEach(filter => {
+    filter.classList.remove("active");
+  });
+
+  button.classList.add("active");
+
+  renderMovies();
+});
+
+search.addEventListener("input", renderMovies);
+
+// Inicializa o catálogo
+renderMovies();
